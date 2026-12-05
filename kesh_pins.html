@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>消しピンズ | OFFICIAL SITE</title>
+<style>
+:root{--ink:#111;--paper:#f3f1eb;--red:#e83b2f;--muted:#777;--line:#d7d4cc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+a{color:inherit;text-decoration:none}
+.topline{height:7px;background:var(--red)}
+header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(243,241,235,.96);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:.06em}
+.brand-mark{width:38px;height:38px;background:var(--red);color:white;display:grid;place-items:center;font-size:23px;font-weight:1000;transform:rotate(-7deg)}
+.brand small{display:block;font-size:9px;letter-spacing:.22em;margin-top:2px}
+nav{display:flex;gap:27px;font-size:12px;font-weight:800;letter-spacing:.08em}
+nav a{padding:10px 0;position:relative}
+nav a:after{content:"";height:2px;background:var(--red);position:absolute;bottom:2px;left:0;width:0;transition:.2s}
+nav a:hover:after{width:100%}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:610px;background:#151515;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;padding:8vw 9vw}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.035) 39px 40px)}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #555;border-radius:50%;right:5%;top:9%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)}
+.hero-copy{position:relative;z-index:2;max-width:670px}
+.kicker{font-size:11px;letter-spacing:.28em;color:#ff6a5d;font-weight:900}
+.hero h1{font-size:clamp(58px,10vw,128px);line-height:.94;letter-spacing:-.07em;margin:22px 0 18px;font-weight:1000}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:14px;line-height:2;color:#c9c9c9;max-width:440px}
+.hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 23px;font-size:11px;font-weight:900;letter-spacing:.12em;border:1px solid #777;transition:.2s}
+.btn.red{background:var(--red);border-color:var(--red);color:white}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.hero-stamp{position:absolute;z-index:2;right:13%;top:31%;width:190px;height:190px;border:8px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(13deg);font-weight:1000;color:white}
+.hero-stamp strong{font-size:37px;line-height:1}
+.hero-stamp small{display:block;font-size:10px;letter-spacing:.2em}
+.hero-index{position:absolute;bottom:27px;right:5vw;color:#888;font-size:10px;letter-spacing:.2em}
+.ticker{background:var(--red);color:white;overflow:hidden;white-space:nowrap;padding:13px 0;font-size:11px;font-weight:900;letter-spacing:.2em}
+.ticker span{display:inline-block;animation:marquee 24s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:92px 9vw}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:38px;gap:20px}
+.eyebrow{font-size:10px;color:var(--red);font-weight:1000;letter-spacing:.24em}
+h2{font-size:clamp(35px,5vw,58px);line-height:1;margin:12px 0 0;letter-spacing:-.06em}
+.section-note{font-size:12px;color:var(--muted);line-height:1.8;max-width:260px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}
+.about-copy{font-size:15px;line-height:2.2;color:#454545}
+.about-copy strong{color:var(--ink)}
+.feature-card{background:#171717;color:white;min-height:310px;padding:35px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.feature-card:after{content:"K";position:absolute;right:8px;bottom:-75px;font-size:290px;font-weight:1000;color:rgba(255,255,255,.06);line-height:1}
+.feature-card .number{font-size:11px;color:#ff7166;letter-spacing:.2em}
+.feature-card h3{font-size:35px;line-height:1.2;margin:0;position:relative;z-index:1}
+.feature-card p{font-size:12px;color:#aaa;position:relative;z-index:1}
+.rules{background:#e8e5dd}
+.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rule{background:var(--paper);padding:27px;min-height:190px;border-top:4px solid var(--red)}
+.rule .num{font-size:12px;color:var(--red);font-weight:1000;letter-spacing:.15em}
+.rule h3{font-size:19px;margin:20px 0 9px}
+.rule p{font-size:12px;line-height:1.9;color:#666;margin:0}
+.events{background:#171717;color:white}
+.events .section-note{color:#999}
+.event-row{border-top:1px solid #444;padding:22px 0;display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center}
+.event-date{font-size:11px;color:#ff7166;font-weight:900;letter-spacing:.12em}
+.event-row h3{font-size:18px;margin:0 0 5px}
+.event-row p{margin:0;color:#999;font-size:11px}
+.tag{font-size:9px;border:1px solid #666;padding:7px 10px;letter-spacing:.1em}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.news-card{border:1px solid var(--line);padding:23px;min-height:175px;transition:.2s}
+.news-card:hover{background:#fff;transform:translateY(-4px)}
+.news-card time{font-size:10px;color:var(--red);font-weight:900}
+.news-card h3{font-size:17px;line-height:1.5;margin:18px 0 10px}
+.news-card p{font-size:11px;color:#777;line-height:1.8}
+.rank{background:#e8e5dd}
+.rank-list{background:var(--paper);padding:0 26px}
+.rank-row{display:grid;grid-template-columns:65px 1fr 100px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.rank-row:last-child{border:0}
+.rank-no{font-size:25px;font-weight:1000;color:#aaa}
+.rank-row:first-child .rank-no{color:var(--red)}
+.rank-name{font-weight:900;font-size:15px}
+.rank-label{font-size:10px;color:#888;margin-top:4px}
+.rank-score{text-align:right;font-size:13px;font-weight:900}
+.rank-score small{font-size:9px;color:#888}
+.join{background:var(--red);color:white;text-align:center;padding:85px 20px}
+.join .eyebrow{color:#ffd4cf}
+.join h2{font-size:clamp(38px,6vw,70px);margin:18px 0}
+.join p{font-size:13px;line-height:2;color:#ffe2df}
+.join .btn{border-color:white;color:white;margin-top:15px}
+footer{background:#111;color:#aaa;padding:34px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.12em}
+footer strong{color:white;font-size:16px}
+@media(max-width:760px){
+ header{height:66px;padding:0 5vw}nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:20px 7vw;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}
+ .hero{min-height:590px;padding:70px 7vw;align-items:flex-start}.hero-stamp{width:112px;height:112px;border-width:5px;right:7%;top:auto;bottom:50px}.hero-stamp strong{font-size:24px}.hero-stamp small{font-size:7px}.hero:after{width:300px;height:300px;right:-100px;top:36%}
+ section{padding:68px 7vw}.section-head{display:block}.section-note{margin-top:18px}
+ .about-grid{grid-template-columns:1fr}.feature-card{min-height:250px}
+ .rule-grid,.news-grid{grid-template-columns:1fr}.rule{min-height:150px}
+ .event-row{grid-template-columns:85px 1fr;gap:12px}.event-row .tag{grid-column:2;justify-self:start}
+ .rank-list{padding:0 15px}.rank-row{grid-template-columns:45px 1fr 80px}
+ footer{gap:15px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <a class="brand" href="#home"><span class="brand-mark">消</span><span>消しピンズ<small>OFFICIAL SITE</small></span></a>
+ <button class="menu" aria-label="メニュー" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+ <nav>
+  <a href="#about">ABOUT</a><a href="#rules">RULE</a><a href="#tournament">TOURNAMENT</a><a href="#ranking">RANKING</a><a href="#news">NEWS</a>
+ </nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy">
+  <div class="kicker">THE OFFICIAL KESHIPIN EXPERIENCE</div>
+  <h1>狙え。<br><span>弾け。</span><br>勝ち取れ。</h1>
+  <p>たったひとつの消しゴムから、勝負が始まる。<br>読み、狙い、思いきり弾く。消しピンズの世界へ。</p>
+  <div class="hero-actions"><a class="btn red" href="#about">消しピンズを知る　→</a><a class="btn" href="#tournament">大会情報を見る</a></div>
+ </div>
+ <div class="hero-stamp"><div><strong>PLAY<br>HARD.</strong><small>KE SHI PINS</small></div></div>
+ <div class="hero-index">01 / OFFICIAL BRAND SITE</div>
+</section>
+<div class="ticker"><span> KESHIPINS OFFICIAL　●　AIM YOUR SHOT　●　PLAY FAIR　●　KESHIPINS OFFICIAL　●　AIM YOUR SHOT　●　PLAY FAIR　●　</span><span> KESHIPINS OFFICIAL　●　AIM YOUR SHOT　●　PLAY FAIR　●　KESHIPINS OFFICIAL　●　AIM YOUR SHOT　●　PLAY FAIR　●　</span></div>
+
+<section id="about">
+ <div class="section-head"><div><div class="eyebrow">01 — ABOUT</div><h2>消しピンとは。</h2></div><p class="section-note">サーブ、キャッチ、復活。<br>独自ルールで勝負する消しピンバトル。</p></div>
+ <div class="about-grid">
+  <div class="about-copy"><strong>消しゴムを弾いて、相手の消しゴムを場外へ。</strong><br>ルールはシンプル。でも、力加減や角度、狙う場所で勝負は大きく変わる。自分だけの作戦を見つけて、ライバルとの一戦に挑もう。<br><br>ここは、消しピンを楽しむ人たちのための場所。クエストや月3回の大会でポイントを集め、ランクの頂点を目指そう。</div>
+  <div class="feature-card"><span class="number">THE GAME / 001</span><h3>ONE ERASER.<br>ONE SHOT.<br>YOUR VICTORY.</h3><p>狙いを定めて、勝負の一手。</p></div>
+ </div>
+</section>
+
+<section class="rules" id="rules">
+ <div class="section-head"><div><div class="eyebrow">02 — HOW TO PLAY</div><h2>PLAY BY THE RULES.</h2></div><p class="section-note">みんなが楽しめるように、<br>ルールとマナーを守ってプレイ。</p></div>
+ <div class="rule-grid">
+  <article class="rule"><div class="num">RULE 01</div><h3>サーブミス（サブミ）</h3><p>最初のサーブで消しゴムが落ちたらサーブミス。サブミは2回まで適用される。</p></article>
+  <article class="rule"><div class="num">RULE 02</div><h3>キャッチで復活</h3><p>キャッチ消しゴムが落ちたとき、キャッチできれば復活できる。復活は最大3回まで。</p></article>
+  <article class="rule"><div class="num">RULE 03</div><h3>妨害はあり</h3><p>キャッチする人を妨害するのはあり。安全に気をつけ、相手と確認したルールで楽しもう。</p></article>
+ </div>
+</section>
+
+<section class="events" id="tournament">
+ <div class="section-head"><div><div class="eyebrow">03 — TOURNAMENT</div><h2>大会情報</h2></div><p class="section-note">大会は毎月3回開催。順位に応じてランクポイントを獲得！</p></div>
+ <div class="event-row"><div class="event-date">月の最初の週</div><div><h3>小規模大会</h3><p>3位：40pt　／　2位：120pt　／　1位：180pt</p></div><span class="tag">SMALL</span></div>
+ <div class="event-row"><div class="event-date">月の真ん中の週</div><div><h3>大規模大会</h3><p>3位：100pt　／　2位：180pt　／　1位：240pt</p><p style="margin-top:7px;color:#ff7166">今月：2人チーム戦　｜　来月：個人戦</p></div><span class="tag">MAJOR</span></div>
+ <div class="event-row"><div class="event-date">月の最後の週</div><div><h3>中規模大会</h3><p>3位：60pt　／　2位：100pt　／　1位：200pt</p><p style="margin-top:7px">今後、優勝者にトロフィーが贈られる可能性あり。</p></div><span class="tag">MEDIUM</span></div>
+</section>
+
+<section class="rank" id="ranking">
+ <div class="section-head"><div><div class="eyebrow">04 — RANKING</div><h2>TOP PLAYERS</h2></div><p class="section-note">クエストや大会でポイントを集めてランクアップ。<br>1ランクにつき100pt（100%）で次のランクへ！</p></div>
+ <div class="rank-list">
+  <div class="rank-row"><div class="rank-no">01</div><div><div class="rank-name">ピーマン</div><div class="rank-label">現在のランキング 1位</div></div><div class="rank-score">1位</div></div>
+  <div class="rank-row"><div class="rank-no">02</div><div><div class="rank-name">石</div><div class="rank-label">現在のランキング 2位</div></div><div class="rank-score">2位</div></div>
+ </div>
+ <div style="margin-top:28px;background:#f3f1eb;padding:25px">
+  <div class="eyebrow">RANK SYSTEM</div>
+  <h3 style="margin:12px 0;font-size:20px">ランク一覧</h3>
+  <p style="font-size:13px;line-height:2;color:#555;margin:0">ブロンズ I・II → シルバー I・II → ゴールド I・II → プラチナ I・II → ダイヤ I・II → エリート I・II → チャンピオン I・II・III → アンリアル I・II・III → アドミン I</p>
+  <p style="font-size:12px;line-height:1.9;color:#777;margin:12px 0 0">クエストや大会でポイントを獲得。各ランクのゲージが100%（100pt）になると次のランクに昇格する。</p>
+ </div>
+</section>
+
+<section id="news">
+ <div class="section-head"><div><div class="eyebrow">05 — NEWS</div><h2>LATEST NEWS</h2></div><p class="section-note">消しピンズからのお知らせ。</p></div>
+ <div class="news-grid">
+  <article class="news-card"><time>INFORMATION</time><h3>消しピンズ公式サイト OPEN</h3><p>消しピンズの情報を発信する公式サイトがオープン。</p></article>
+  <article class="news-card"><time>COMING SOON</time><h3>大会情報について</h3><p>大会の開催情報は、決まり次第こちらでお知らせします。</p></article>
+  <article class="news-card"><time>COMING SOON</time><h3>ランキングについて</h3><p>正式な対戦結果をもとにランキングを公開予定です。</p></article>
+ </div>
+</section>
+
+<section class="join">
+ <div class="eyebrow">YOUR NEXT SHOT STARTS HERE</div>
+ <h2>LET'S PLAY KESHIPINS.</h2>
+ <p>フェアに、熱く。<br>最高の一戦を楽しもう。</p>
+ <a class="btn" href="#rules">ルールを確認する　↑</a>
+</section>
+</main>
+<footer><div><strong>消しピンズ</strong><br>OFFICIAL SITE</div><div>© KESHIPINS. ALL RIGHTS RESERVED.</div></footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
